@@ -218,6 +218,7 @@ addopts = [ "-ra", "--color=auto" ]
 testpaths = [
   "Tests",
 ]
+markers = ["mem: requires a large amount of memory"]
 
 [tool.coverage]
 run.omit = [
