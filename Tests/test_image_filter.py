@@ -210,6 +210,20 @@ def test_consistency_5x5(mode: str) -> None:
             assert_image_equal(source.filter(kernel), reference)
 
 
+@pytest.mark.parametrize("mode", ("I;16", "I;16L", "I;16B", "I;16N"))
+@pytest.mark.parametrize(
+    "kernel, border", ((ImageFilter.FIND_EDGES, 1), (ImageFilter.SMOOTH_MORE, 2))
+)
+def test_16bit_filter_border(
+    mode: str, kernel: type[ImageFilter.BuiltinFilter], border: int
+) -> None:
+    im = Image.new(mode, (16, 9), 0x1234)
+    result = im.filter(kernel)
+    for x in range(border):
+        assert result.getpixel((x, 4)) == 0x1234
+        assert result.getpixel((im.width - 1 - x, 4)) == 0x1234
+
+
 @pytest.mark.parametrize(
     "radius",
     (
