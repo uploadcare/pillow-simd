@@ -221,6 +221,20 @@ def test_kernel_not_enough_coefficients() -> None:
         ImageFilter.Kernel((3, 3), (0, 0))
 
 
+@pytest.mark.parametrize("mode", ("I;16", "I;16L", "I;16B", "I;16N"))
+@pytest.mark.parametrize(
+    "kernel, border", ((ImageFilter.FIND_EDGES, 1), (ImageFilter.SMOOTH_MORE, 2))
+)
+def test_16bit_filter_border(
+    mode: str, kernel: type[ImageFilter.BuiltinFilter], border: int
+) -> None:
+    im = Image.new(mode, (16, 9), 0x1234)
+    result = im.filter(kernel)
+    for x in range(border):
+        assert result.getpixel((x, 4)) == 0x1234
+        assert result.getpixel((im.width - 1 - x, 4)) == 0x1234
+
+
 EMBOSS_MATRIX = {
     3: (
         -1, -1,  0,

@@ -30,7 +30,10 @@ def find_files(subdir: str) -> list[Path]:
 
 @pytest.mark.parametrize(
     "path",
-    find_files("images"),
+    [
+        pytest.param(path, marks=pytest.mark.mem if path.suffix == ".blp" else ())
+        for path in find_files("images")
+    ],
     ids=lambda p: str(p.relative_to(tests_path)),
 )
 def test_fuzz_images(path: Path) -> None:
