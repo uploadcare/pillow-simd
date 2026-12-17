@@ -644,7 +644,7 @@ class pil_build_ext(build_ext):
                 _add_directory(include_dirs, os.path.join(sdk_path, "usr", "include"))
 
                 for extension in self.extensions:
-                    extension.extra_compile_args = ["-Wno-nullability-completeness"]
+                    extension.extra_compile_args.append("-Wno-nullability-completeness")
 
         elif sys.platform == "ios":
             # Add the iOS SDK path.
